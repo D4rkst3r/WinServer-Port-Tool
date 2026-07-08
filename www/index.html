@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gameserver Port Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login-view" class="view">
+    <div class="login-card">
+      <div class="login-head">
+        <span class="logo">&#128737;</span>
+        <h1>Port Manager</h1>
+        <p>Gameserver Firewall</p>
+      </div>
+      <form id="login-form">
+        <input type="text" id="login-user" placeholder="Benutzername" autocomplete="username" required>
+        <input type="password" id="login-pass" placeholder="Passwort" autocomplete="current-password" required>
+        <button type="submit">Anmelden</button>
+        <p class="err" id="login-err"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dash-view" class="view hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">&#128737;</span>
+        <div>
+          <strong>Gameserver Port Manager</strong>
+          <small>Firewall-Gruppe &bdquo;Gameserver&ldquo;</small>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="who" class="who"></span>
+        <button class="btn-ghost" id="btn-refresh" title="Aktualisieren">&#8635;</button>
+        <button class="btn-ghost" id="btn-logout">Abmelden</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats">
+        <div class="stat"><span class="stat-label">Regeln</span><span class="stat-val" id="s-rules">0</span></div>
+        <div class="stat"><span class="stat-label">Ports offen</span><span class="stat-val" id="s-ports">0</span></div>
+        <div class="stat"><span class="stat-label">Weltweit (Any)</span><span class="stat-val warn" id="s-any">0</span></div>
+      </section>
+
+      <div id="dup-banner" class="banner hidden">
+        <span id="dup-text"></span>
+        <button class="btn-warn" id="btn-dedup">Duplikate aufr&auml;umen</button>
+      </div>
+
+      <div class="toolbar">
+        <h2>Regeln</h2>
+        <button class="btn-primary" id="btn-add">+ Neue Regel</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>TCP</th><th>UDP</th><th>Quelle</th><th>Aktiv</th><th></th></tr>
+          </thead>
+          <tbody id="rules-body">
+            <tr><td colspan="6" class="empty">Lade&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint"><span class="dot live"></span> Punkt = auf diesem Port lauscht gerade ein Prozess.</p>
+
+      <div class="toolbar" style="margin-top:32px;">
+        <h2>Bereits offen <small class="sub">(nicht verwaltet)</small></h2>
+        <label class="check"><input type="checkbox" id="chk-system"> Windows-Standardregeln anzeigen</label>
+      </div>
+      <p class="hint" id="unmanaged-hint">Regeln, die schon in der Firewall stehen, aber nicht zur Gruppe &bdquo;Gameserver&ldquo; geh&ouml;ren. &bdquo;&Uuml;bernehmen&ldquo; holt eine Regel in die Verwaltung.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Protokoll</th><th>Ports</th><th>Quelle</th><th></th></tr>
+          </thead>
+          <tbody id="unmanaged-body">
+            <tr><td colspan="5" class="empty">Lade&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Regel anlegen -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Neue Regel</h3>
+      <form id="rule-form">
+        <label>Name
+          <input type="text" id="r-name" placeholder="z.B. FiveM-Main" required>
+        </label>
+        <label>TCP-Ports <small>(kommagetrennt, optional)</small>
+          <input type="text" id="r-tcp" placeholder="30120">
+        </label>
+        <label>UDP-Ports <small>(kommagetrennt, optional)</small>
+          <input type="text" id="r-udp" placeholder="30120">
+        </label>
+        <label>Quelle <small>(IP/CIDR oder &bdquo;Any&ldquo;)</small>
+          <input type="text" id="r-remote" placeholder="Any" value="Any">
+        </label>
+        <p class="err" id="rule-err"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btn-cancel">Abbrechen</button>
+          <button type="submit" class="btn-primary">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

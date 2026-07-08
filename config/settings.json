@@ -1,0 +1,7 @@
+{
+  "bindAddress": "127.0.0.1",
+  "port": 8088,
+  "ipWhitelist": ["127.0.0.1"],
+  "firewallGroup": "Gameserver",
+  "sessionTimeoutMinutes": 60
+}
